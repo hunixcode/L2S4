@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    background-color: rgb(233, 233, 233);
+    padding: 2rem;
+    
+    a {
+        font-size: 32px;
+        color: black;
+        font-weight: 800;
+    }
+
+}
+
+/* Section livres */
+
+.listeLivres {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem;
+}
+
+h1 {
+    text-decoration: underline;
+}
+
+.tableLivres {
+    border-radius: 5px;
+    padding: 1rem;
+}
+
+.tableLivres td {
+    border: solid 2px rgb(0, 0, 0);
+    border-radius: 2.5px;
+    padding: 0.5rem;
+    background: linear-gradient(to top, rgb(40, 40, 40), black);
+    color: white;
+    box-shadow: 0 0 15px black;
+}
+
+/* Value section */
+
+.totalValue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.totalValue .content {
+    background-color: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    justify-content: center;
+    border: solid 2.5px black;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 0 30px black;
+}
+
+/* Max value section */
+
+.maxValue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.maxValue .content {
+    background-color: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    justify-content: center;
+    border: solid 2.5px black;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 0 30px black;
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding:3rem;
+    background-color: rgb(233, 233, 233);
+    bottom: 0;
+}
+
