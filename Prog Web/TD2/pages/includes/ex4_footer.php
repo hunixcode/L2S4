@@ -1,6 +1,6 @@
     </main>
     <footer>
-        <p>&copy; Votre Nom <?= date('Y') ?></p>
+        <p>&copy; Dylan PETERANO <?= date('Y') ?></p>
     </footer>
 </body>
 </html>

@@ -45,3 +45,19 @@ footer {
     font-size: 12px;
     margin-top: 4px;
 }
+
+.comment-view {
+    font-size: 13px;
+    margin-top: 4px;
+    min-height: 20px;
+}
+
+.comment-edit {
+    width: 100%;
+    font-size: 12px;
+    font-family: monospace;
+    margin-top: 4px;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 60px;
+}
