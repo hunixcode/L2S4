@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+
+<!DOCTYPE bibliotheque [
+<!ELEMENT bibliotheque (livre*)>
+<!ELEMENT livre (titre, auteur, description, references, prix+, photo)>
+<!ATTLIST livre code ID #REQUIRED>
+<!ELEMENT titre (#PCDATA)>
+<!ATTLIST titre lang CDATA #REQUIRED>
+<!ELEMENT auteur (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT prix (#PCDATA)>
+<!ATTLIST prix devise CDATA #REQUIRED>
+<!ELEMENT references (titre*)>
+<!ELEMENT photo EMPTY>
+<!ATTLIST photo source CDATA #REQUIRED>]>
+
+<?xml-stylesheet type="text/xsl" href="bibliotheque_a_completer.xsl"?>
+
+<bibliotheque>
+	<livre code='L001'>
+		<titre lang='En'>Easy XML</titre>
+		<auteur>Mari</auteur>
+		<description>Take it easy</description >
+		<references>
+			<titre lang='En'>XML hard stuff</titre>
+			<titre lang='Fr'>XML, enfin !</titre>
+		</references>
+		<prix devise ="XPF">30000</prix>
+		<prix devise ="Euros">300</prix>
+		<photo source="Images\Monkey_D_Jm.png"/>
+	</livre>
+	<livre code='L008'>
+		<titre lang='Fr'>CSS3 Passion</titre>
+		<auteur>Chabrier</auteur>
+		<description>Tranquille !</description >
+		<references>
+			<titre lang='Fr'>CSS3 dans ta face</titre>
+			<titre lang='Fr'>Le retour du CSS3</titre>
+			<titre lang='En'>Easy XML</titre>		
+		</references>
+		<prix devise ="XPF">4000000</prix>
+		<prix devise ="Euros">40000</prix>
+		<photo source="Images\Sebastien_Rhino.png"/>
+	</livre>
+	<livre code='L009'>
+		<titre lang='Fr'>Algoprithmique avanc&#233;e pour les nuls</titre>
+		<auteur>Chabrier</auteur>
+		<description>Pour les nuls !</description >
+		<references> 
+			<titre lang='Fr'>CSS3 Passion</titre>
+			<titre lang='En'>Easy XML</titre>
+			<titre lang='Fr'>La toile de mon r&#233;seau</titre>		  
+		</references>
+		<prix devise ="XPF">5000000</prix>
+		<prix devise ="Euros">57000</prix>
+		<photo source="Images\Sebastien_Rhino.png"/>
+	</livre>
+	<livre code='L012'>
+		<titre lang='Fr'>La toile de mon r&#233;seau</titre>
+		<auteur>Gabillon</auteur>
+		<description>En &#233;toile !</description >
+		<references>
+			<titre lang='Fr'>CSS3 passion</titre>
+			<titre lang='En'>Easy XML</titre>
+			<titre lang='Fr'>Comptes de la crypt'</titre>
+		</references>
+		<prix devise ="XPF">5000000</prix>
+		<prix devise ="Euros">57000</prix>
+		<photo source="Images\Alban_Zebulon.png"/>
+	</livre>
+</bibliotheque>

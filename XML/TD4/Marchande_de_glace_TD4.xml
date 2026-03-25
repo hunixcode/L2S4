@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<!DOCTYPE marchande [
+<!ELEMENT marchande (baril*|fournisseur*|client*|parfum*|allergene*)*>
+<!ELEMENT baril (gout, origine, etat, nb_boules,nb_cornets, nb_pots, niveau)>
+<!ATTLIST baril 
+	code_baril ID #REQUIRED
+	ouvert     (o|n) "n">
+<!ELEMENT gout EMPTY>
+<!ATTLIST gout code IDREF #REQUIRED>
+<!ELEMENT origine (numero_baril, numero_parfum, description, val_nut, ref_allergie*)>
+<!ATTLIST origine ref_fab CDATA #REQUIRED>
+<!ELEMENT etat EMPTY>
+<!ATTLIST etat propre (o|n) "o">
+<!ATTLIST etat renvoye (o|n) "n">
+<!ELEMENT nb_boules (#PCDATA)>
+<!ELEMENT nb_cornets (#PCDATA)>
+<!ELEMENT nb_pots (#PCDATA)>
+<!ELEMENT niveau (#PCDATA)>
+<!ATTLIST niveau limite CDATA "0.2">
+<!ELEMENT numero_baril (#PCDATA)>
+<!ELEMENT numero_parfum (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT val_nut (#PCDATA)>
+<!ATTLIST val_nut unite (Cal|kCal|Joules|kJ) "kCal">
+<!ELEMENT ref_allergie EMPTY>
+<!ATTLIST ref_allergie code IDREF #REQUIRED>
+
+<!ELEMENT fournisseur (nom, adresse, telephone, nb_barils_fournis, nb_barils_a_pb, commentaires)>
+<!ATTLIST fournisseur numero ID #REQUIRED>
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT adresse (#PCDATA)>
+<!ELEMENT telephone (#PCDATA)>
+<!ELEMENT nb_barils_fournis (#PCDATA)>
+<!ELEMENT nb_barils_a_pb (#PCDATA)>
+<!ELEMENT commentaires (#PCDATA)>
+
+<!ELEMENT client (nom, date_inscritpion, prefere*, nb_glaces, nb_boules, ref_allergie*)>
+<!ATTLIST client numero ID #REQUIRED>
+<!ELEMENT date_inscritpion (#PCDATA)>
+<!ELEMENT prefere EMPTY>
+<!ATTLIST prefere code IDREF #REQUIRED>
+<!ELEMENT nb_glaces (#PCDATA)>
+
+<!ELEMENT parfum (nom, ref_fournisseur*)>
+<!ATTLIST parfum code ID #REQUIRED>
+<!ELEMENT ref_fournisseur EMPTY>
+<!ATTLIST ref_fournisseur code IDREF #REQUIRED>
+
+<!ELEMENT allergene (#PCDATA)>
+<!ATTLIST allergene code ID #REQUIRED>
+]>
+
+<?xml-stylesheet type="text/xsl" href="Marchande_de_Glace_A_Completer_TD4.xsl"?>
+
+<marchande>
+       <baril code_baril="B1" ouvert="o">
+	        <gout code="P1"/>
+			<origine ref_fab="F1">
+				<numero_baril>10101101</numero_baril>
+				<numero_parfum>123456789</numero_parfum>
+				<description>La meilleure</description>
+				<val_nut unite="kCal">130</val_nut>
+				<ref_allergie code="A4"/>
+				<ref_allergie code="A5"/>
+			</origine>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>75</nb_boules>
+			<nb_cornets>32</nb_cornets>
+			<nb_pots>11</nb_pots>
+			<niveau limite="0.2">0.1</niveau>
+	    </baril>
+		<baril code_baril="B2" ouvert="o">
+	        <gout code="P2"/>
+			<origine ref_fab="F2">
+				<numero_baril>10101101</numero_baril>
+				<numero_parfum>456159</numero_parfum>
+				<description>La crème de la crème</description>
+				<val_nut unite="kCal">175</val_nut>
+				<ref_allergie code="A3"/>
+				<ref_allergie code="A4"/>
+			</origine>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>30</nb_boules>
+			<nb_cornets>10</nb_cornets>
+			<nb_pots>9</nb_pots>
+			<niveau limite="0.2">0.35</niveau>
+	    </baril>
+		<baril code_baril="B5" ouvert="o">
+	        <gout code="P4"/>
+			<origine ref_fab="F2">
+				<numero_baril>10101105</numero_baril>
+				<numero_parfum>456159</numero_parfum>
+				<description>La crème de la crème</description>
+				<val_nut unite="kCal">456</val_nut>
+				<ref_allergie code="A3"/>
+				<ref_allergie code="A4"/>
+			</origine>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>30</nb_boules>
+			<nb_cornets>15</nb_cornets>
+			<nb_pots>9</nb_pots>
+			<niveau limite="0.2">0.7</niveau>
+	    </baril>
+		<baril code_baril="B3" ouvert="o">
+	        <gout code="P3"/>
+			<origine ref_fab="F1">
+				<numero_baril>ADE_56123</numero_baril>
+				<numero_parfum>357852</numero_parfum>
+				<description>Avec morceaux</description>
+				<val_nut unite="kCal">208</val_nut>
+				<ref_allergie code="A4"/>
+				<ref_allergie code="A6"/>
+			</origine>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>90</nb_boules>
+			<nb_cornets>40</nb_cornets>
+			<nb_pots>13</nb_pots>
+			<niveau limite="0.2">0.1</niveau>
+	    </baril>
+		
+		<baril code_baril="B4" ouvert="n">
+	        <gout code="P5"/>
+			<origine ref_fab="F2">
+				<numero_baril>ADE_56130</numero_baril>
+				<numero_parfum>357852</numero_parfum>
+				<description>Avec morceaux</description>
+				<val_nut unite="kCal">578</val_nut>
+				<ref_allergie code="A2"/>
+				<ref_allergie code="A8"/>
+			</origine>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>20</nb_boules>
+			<nb_cornets>10</nb_cornets>
+			<nb_pots>3</nb_pots>
+			<niveau limite="0.2">0.8</niveau>
+	    </baril>
+		<baril code_baril="B6" ouvert="n">
+	        <gout code="P7"/>
+			<origine ref_fab="F2">
+				<numero_baril>ADE_5713(</numero_baril>
+				<numero_parfum>35785'</numero_parfum>
+				<description>Sans morceaux</description>
+				<val_nut unite="kCal">1084</val_nut>
+			</origine>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>0</nb_boules>
+			<nb_cornets>0</nb_cornets>
+			<nb_pots>0</nb_pots>
+			<niveau limite="0.2">1</niveau>
+	    </baril>
+		
+		<fournisseur numero="F1">
+	        <nom>Miko</nom>
+	        <adresse>PK Super-loin</adresse>
+	        <telephone>87750011</telephone>
+	        <nb_barils_fournis>524</nb_barils_fournis>
+			<nb_barils_a_pb>3</nb_barils_a_pb>
+			<commentaires>Pas trop mal</commentaires>
+	    </fournisseur>
+		
+		<fournisseur numero="F3">
+	        <nom>Grunt</nom>
+	        <adresse>PK Super-loin</adresse>
+	        <telephone>87750011</telephone>
+	        <nb_barils_fournis>524</nb_barils_fournis>
+			<nb_barils_a_pb>3</nb_barils_a_pb>
+			<commentaires>Pas trop mal</commentaires>
+	    </fournisseur>
+		
+		<fournisseur numero="F2">
+	        <nom>Carrefour</nom>
+	        <adresse>PK PasTropLoin</adresse>
+	        <telephone>40866439</telephone>
+	        <nb_barils_fournis>322</nb_barils_fournis>
+			<nb_barils_a_pb>8</nb_barils_a_pb>
+			<commentaires>Ok, mais sent la marée.</commentaires>
+	    </fournisseur>
+
+        <client numero="C1">
+	        <nom>Maya l'Abeille</nom>
+			<date_inscritpion>08/12/1937</date_inscritpion>
+			<prefere code="P1"/>
+			<prefere code="P2"/>
+			<nb_glaces>621419</nb_glaces>
+	        <nb_boules>1580639</nb_boules>	        
+			<ref_allergie code="A2"/>
+	    </client>
+		
+		<client numero="C2">
+	        <nom>Popeye le Marin</nom>
+			<date_inscritpion>14/09/1824</date_inscritpion>
+			<prefere code="P3"/>
+			<nb_glaces>990682</nb_glaces>
+	        <nb_boules>25987159</nb_boules>
+	        <ref_allergie code="A1"/>
+			<ref_allergie code="A2"/>
+			<ref_allergie code="A3"/>
+			<ref_allergie code="A5"/>
+	    </client>
+		
+		<client numero="C3">
+	        <nom>Albator</nom>
+			<date_inscritpion>01/06/3024</date_inscritpion>
+			<prefere code="P1"/>
+			<nb_glaces>99454575</nb_glaces>
+	        <nb_boules>259875457564</nb_boules>	        
+	    </client>
+		
+		<client numero="C4">
+	        <nom>Paul Gauguin</nom>
+			<date_inscritpion>01/06/3024</date_inscritpion>
+			<prefere code="P1"/>
+			<nb_glaces>99454575</nb_glaces>
+	        <nb_boules>259875457564</nb_boules>	  
+	        <ref_allergie code="A1"/>
+			<ref_allergie code="A5"/>
+			<ref_allergie code="A7"/>
+	    </client>
+		
+		<client numero="C5">
+	        <nom>Paikea </nom>
+			<date_inscritpion>31/08/2000</date_inscritpion>
+			<prefere code="P2"/>
+			<nb_glaces>99454575</nb_glaces>
+	        <nb_boules>259875457564</nb_boules>	  
+	        <ref_allergie code="A3"/>
+			<ref_allergie code="A4"/>
+			<ref_allergie code="A5"/>
+			<ref_allergie code="A6"/>
+	    </client>
+		
+		<client numero="C6">
+	        <nom>Johnny Lingo</nom>
+			<date_inscritpion>14/04/1728</date_inscritpion>
+			<prefere code="P6"/>
+			<nb_glaces>46574575</nb_glaces>
+	        <nb_boules>825953568457564</nb_boules>	  	        
+			<ref_allergie code="A6"/>
+	    </client>
+		
+		<client numero="C7">
+	        <nom>Lex Lutor</nom>
+			<date_inscritpion>1/05/1985</date_inscritpion>
+			<prefere code="P1"/>
+			<nb_glaces>76475</nb_glaces>
+	        <nb_boules>259564</nb_boules>	  	        
+			<ref_allergie code="A4"/>
+			<ref_allergie code="A6"/>
+	    </client>
+
+		<parfum code="P1">
+			<nom>Fraise</nom>
+			<ref_fournisseur code="F2"/>
+		</parfum>
+		<parfum code="P2">
+			<nom>Banane</nom>
+			<ref_fournisseur code="F1"/>
+			<ref_fournisseur code="F2"/>
+		</parfum>
+		<parfum code="P3">
+			<nom>Poulpe</nom>
+			<ref_fournisseur code="F2"/>
+		</parfum>
+		<parfum code="P4">
+			<nom>Mangue</nom>
+			<ref_fournisseur code="F2"/>
+			<ref_fournisseur code="F3"/>
+		</parfum>
+		<parfum code="P5">
+			<nom>Citrouille</nom>
+			<ref_fournisseur code="F1"/>
+		</parfum>
+		<parfum code="P6">
+			<nom>Mahi mahi</nom>
+			<ref_fournisseur code="F1"/>
+			<ref_fournisseur code="F2"/>
+			<ref_fournisseur code="F3"/>
+		</parfum>
+		<parfum code="P7">
+			<nom>Pomme Etoile</nom>
+			<ref_fournisseur code="F1"/>
+		</parfum>
+		<parfum code="P8">
+			<nom>Cabri</nom>
+			<ref_fournisseur code="F1"/>
+			<ref_fournisseur code="F3"/>
+		</parfum>
+		
+		<allergene code = "A1">Arachides</allergene>
+		<allergene code = "A2">Pollen</allergene>
+		<allergene code = "A3">Banane</allergene>
+		<allergene code = "A4">Proteine de lait</allergene>
+		<allergene code = "A5">Rosacées</allergene>
+		<allergene code = "A6">Fruits de mer</allergene>
+		<allergene code = "A7">Haricot vert</allergene>
+		<allergene code = "A8">Graminées</allergene>
+		<allergene code = "A9">Poils de chat</allergene>
+		<allergene code = "A10">Acariens</allergene>
+</marchande>

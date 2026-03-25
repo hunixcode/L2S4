@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<!DOCTYPE producteur [	
+	<!ENTITY stagiaire "Stagiaire">
+	<!ENTITY debutant "Debutant">
+	<!ENTITY greffeur "Greffeur">
+	<!ENTITY pinceur "Pinceur">
+	<!ENTITY specialiste "Specialiste">
+	<!ENTITY expert "Expert">
+	<!ELEMENT producteur (site*, client*, employe*, commande*, salaire*)*>
+	<!ELEMENT site (nom, nacres, perles*, ref_employe*)>
+	<!ATTLIST site code ID #REQUIRED>
+	<!ELEMENT nom        (#PCDATA)>
+	<!ELEMENT nacres     (#PCDATA)>
+	<!ATTLIST nacres devise (XPF|Euros|Dollars) #IMPLIED>
+	<!ELEMENT perles     (#PCDATA)>
+	<!ATTLIST perles qualite (A|B|C|D) #IMPLIED
+					 devise (XPF|Euros|Dollars) #IMPLIED>
+	<!ELEMENT ref_employe EMPTY>
+	<!ATTLIST ref_employe ref IDREF #REQUIRED>
+	<!ELEMENT client  (nom, details)>
+	<!ATTLIST client numero ID #REQUIRED>
+	<!ELEMENT details    (#PCDATA)>
+	<!ELEMENT employe (nom, details, ref_formateur?, ref_etudiant*, contrat+)>
+	<!ATTLIST employe 	numero ID #REQUIRED>
+	<!ELEMENT ref_formateur  EMPTY>
+	<!ATTLIST ref_formateur ref IDREF #REQUIRED>
+	<!ELEMENT ref_etudiant  EMPTY>
+	<!ATTLIST ref_etudiant ref IDREF #REQUIRED>
+	<!ELEMENT contrat (debut, fin, perles, nacres)>
+	<!ATTLIST contrat specialite (Pinceur|Greffeur) #IMPLIED
+						niveau (Stagiaire|Debutant|Pinceur|Greffeur|Specialiste|Expert) #REQUIRED>
+	<!ELEMENT debut       (#PCDATA)>
+	<!ELEMENT fin         (#PCDATA)>	
+	<!ELEMENT commande (ref_client, date, perles*)>
+	<!ATTLIST commande code ID #REQUIRED
+						reglee (o|n) #IMPLIED
+						honoree (o|n) #IMPLIED >
+	<!ELEMENT ref_client EMPTY>
+	<!ATTLIST ref_client ref IDREF #REQUIRED>
+	<!ELEMENT date         (#PCDATA)>
+	<!ELEMENT salaire (base, perles, nacres)>
+	<!ATTLIST salaire specialite (Pinceur|Greffeur) #IMPLIED
+						niveau (Stagiaire|Debutant|Pinceur|Greffeur|Specialiste|Expert) #REQUIRED>
+	<!ELEMENT base       (#PCDATA)>
+	<!ATTLIST base devise (XPF|Euros|Dollars) #IMPLIED>	
+]>
+
+<?xml-stylesheet type="text/xsl" href="TP_4_Producteur_de_perles_a_completer.xsl"?>
+
+<producteur>
+       <site code="S1">
+	        <nom>Loinlabas</nom>
+			<nacres>6205</nacres>
+			<perles qualite="A">1562</perles>
+			<perles qualite="B">2506</perles>
+			<perles qualite="C">4035</perles>
+			<perles qualite="D">1203</perles>
+            
+			<ref_employe ref="E1"/>
+			<ref_employe ref="E2"/>
+			<ref_employe ref="E3"/>
+			<ref_employe ref="E4"/>
+	    </site>
+		
+		<site code="S2">
+	        <nom>Marutea</nom>
+			<nacres>35062</nacres>
+			<perles qualite="A">4542</perles>
+			<perles qualite="B">6064</perles>
+			<perles qualite="C">8050</perles>
+			<perles qualite="D">16230</perles>
+            
+			<ref_employe ref="E5"/>
+			<ref_employe ref="E6"/>
+			<ref_employe ref="E7"/>
+			<ref_employe ref="E8"/>
+			<ref_employe ref="E9"/>
+	    </site>
+		
+		<site code="S3">
+	        <nom>Encorpliloin</nom>
+			<nacres>2600</nacres>
+			<perles qualite="A">0</perles>
+			<perles qualite="B">0</perles>
+			<perles qualite="C">0</perles>
+			<perles qualite="D">0</perles>
+		</site>
+		
+        <client numero="C1">
+	        <nom>Empereur de Chine</nom>
+			<details>en Chine</details>			
+	    </client>
+		
+        <client numero="C2">
+	        <nom>Gengis Khan</nom>
+			<details>dans les steppes</details>
+	    </client>
+		
+        <client numero="C3">
+	        <nom>La reine d'angletterre</nom>
+			<details>Buckingham</details>
+	    </client>
+		
+        <client numero="C4">
+	        <nom>Maharaja</nom>
+			<details>Inde</details>
+	    </client>
+		
+		<employe numero="E1">
+	        <nom>Alban Gabillon</nom>
+			<details>adresse, telephonne, RIB</details>
+			<ref_etudiant ref = "E3"/>
+			<ref_etudiant ref = "E4"/>			
+			<contrat specialite="&greffeur;" niveau="&greffeur;">
+				<debut>10/09/2014</debut>
+				<fin></fin>
+				<perles>320</perles>
+				<nacres>3514</nacres>
+			</contrat>
+			<contrat specialite="&greffeur;" niveau="Expert">
+				<debut>10/09/2014</debut>
+				<fin></fin>
+				<perles>843</perles>
+				<nacres>497</nacres>
+			</contrat>
+	    </employe>
+		
+		<employe numero="E2">
+	        <nom>Sebastien Chabrier</nom>
+			<details>adresse, telephonne, RIB</details>
+			<contrat specialite="&greffeur;" niveau="&specialiste;">
+				<debut>12/07/2014</debut>
+				<fin></fin>
+				<perles>206</perles>
+				<nacres>824</nacres>
+			</contrat>			
+	    </employe>
+		
+		<employe numero="E3">
+	        <nom>Temoe Buissou</nom>
+			<details>adresse, telephonne, RIB</details>
+			<ref_formateur ref = "E1"/>
+			<contrat specialite="&stagiaire;" niveau="&stagiaire;">
+				<debut>01/08/2014</debut>
+				<fin></fin>
+				<perles>0</perles>
+				<nacres>0</nacres>
+			</contrat>			
+	    </employe>
+		
+		<employe numero="E4">
+	        <nom>Françoise Framboise</nom>
+			<details>adresse, telephonne, RIB</details>
+			<ref_formateur ref = "E1"/>
+			<contrat specialite="&stagiaire;" niveau="&stagiaire;">
+				<debut>01/12/2013</debut>
+				<fin></fin>
+				<perles>0</perles>
+				<nacres>0</nacres>
+			</contrat>			
+	    </employe>
+		
+		<employe numero="E5">
+	        <nom>Moana Kunoeil</nom>
+			<details>adresse, telephonne, RIB</details>
+			<contrat specialite="&pinceur;" niveau="&pinceur;">
+				<debut>05/10/2012</debut>
+				<fin></fin>
+				<perles>0</perles>
+				<nacres>826</nacres>
+			</contrat>			
+	    </employe>
+		<employe numero="E6">
+	        <nom>Ababacar Octopousse</nom>
+			<details>adresse, telephonne, RIB</details>
+			<contrat specialite="&greffeur;" niveau="&greffeur;">
+				<debut>01/07/2014</debut>
+				<fin></fin>
+				<perles>1024</perles>
+				<nacres>623</nacres>
+			</contrat>			
+	    </employe>
+		<employe numero="E7">
+	        <nom>Wolf Meternick</nom>
+			<details>adresse, telephonne, RIB</details>
+			<contrat specialite="&pinceur;" niveau="&pinceur;">
+				<debut>01/09/2014</debut>
+				<fin></fin>
+				<perles>789</perles>
+				<nacres>542</nacres>
+			</contrat>			
+	    </employe>
+		<employe numero="E8">
+	        <nom>Jacques Jaujard</nom>
+			<details>adresse, telephonne, RIB</details>
+			<contrat specialite="&pinceur;" niveau="&pinceur;">
+				<debut>16/11/2013</debut>
+				<fin></fin>
+				<perles>457</perles>
+				<nacres>3487</nacres>
+			</contrat>			
+	    </employe>
+		
+		<employe numero="E9">
+	        <nom>Sam Epate</nom>
+			<details>adresse, telephonne, RIB</details>
+			<contrat specialite="&pinceur;" niveau="&debutant;">
+				<debut>12/12/2011</debut>
+				<fin></fin>
+				<perles>356</perles>
+				<nacres>200</nacres>
+			</contrat>			
+	    </employe>
+		
+		<commande code="O1" reglee="o" honoree="o">
+	        <ref_client ref="C1"/>
+			<date>01/09/2010</date>
+			<perles qualite="A">1000</perles>
+			<perles qualite="B">2000</perles>
+	    </commande>
+		
+		<commande code="O2" reglee="o" honoree="o">
+	        <ref_client ref="C1"/>
+			<date>08/03/2012</date>
+			<perles qualite="A">100</perles>
+			<perles qualite="B">5000</perles>
+			<perles qualite="C">500</perles>
+	    </commande>	
+		
+		<commande code="O3" reglee="n" honoree="o">
+	        <ref_client ref="C2"/>
+			<date>01/05/2013</date>
+			<perles qualite="A">1000</perles>
+			<perles qualite="B">2000</perles>
+			<perles qualite="C">3000</perles>
+			<perles qualite="D">6000</perles>
+	    </commande>			
+
+		<commande code="O4" reglee="o" honoree="o">
+	        <ref_client ref="C3"/>
+			<date>15/06/2013</date>
+			<perles qualite="A">10</perles>
+			<perles qualite="B">500</perles>
+			<perles qualite="C">200</perles>
+	    </commande>
+		<commande code="O7" reglee="o" honoree="n">
+	        <ref_client ref="C3"/>
+			<date>15/06/2013</date>
+			<perles qualite="A">100</perles>
+			<perles qualite="B">5000</perles>
+			<perles qualite="C">2000</perles>
+	    </commande>
+		<commande code="O8" reglee="n" honoree="n">
+	        <ref_client ref="C3"/>
+			<date>15/06/2013</date>
+			<perles qualite="A">100</perles>
+			<perles qualite="B">500</perles>
+			<perles qualite="C">2000</perles>
+	    </commande>
+		<commande code="O9" reglee="n" honoree="n">
+	        <ref_client ref="C3"/>
+			<date>15/06/2013</date>
+			<perles qualite="A">10</perles>
+			<perles qualite="B">5000</perles>
+			<perles qualite="C">200</perles>
+	    </commande>
+		
+		<commande code="O5" reglee="o" honoree="n">
+	        <ref_client ref="C4"/>
+			<date>18/07/2014</date>
+			<perles qualite="A">1500</perles>
+			<perles qualite="B">3000</perles>
+	    </commande>
+		
+		<commande code="O6" reglee="n" honoree="n">
+	        <ref_client ref="C4"/>
+			<date>18/07/2014</date>
+			<perles qualite="A">500</perles>
+			<perles qualite="B">1000</perles>
+	    </commande>
+		
+		<salaire specialite="&stagiaire;" niveau="&stagiaire;">
+				<base devise="XPF">1200000</base>
+				<perles devise="XPF">100</perles>
+				<nacres devise="XPF">25</nacres>
+		</salaire>
+		<salaire specialite="&pinceur;" niveau="&debutant;">
+				<base devise="XPF">1500000</base>
+				<perles devise="XPF">0</perles>
+				<nacres devise="XPF">25</nacres>
+		</salaire>
+		<salaire specialite="&greffeur;" niveau="&debutant;">
+				<base devise="XPF">2000000</base>
+				<perles devise="XPF">200</perles>
+				<nacres devise="XPF">25</nacres>
+		</salaire>
+		<salaire specialite="&pinceur;" niveau="&pinceur;">
+				<base devise="XPF">2200000</base>
+				<perles devise="XPF">0</perles>
+				<nacres devise="XPF">25</nacres>
+		</salaire>
+		<salaire specialite="&greffeur;" niveau="&greffeur;">
+				<base devise="XPF">2500000</base>
+				<perles devise="XPF">300</perles>
+				<nacres devise="XPF">25</nacres>
+		</salaire>		
+		<salaire specialite="&greffeur;" niveau="&specialiste;">
+				<base devise="XPF">4000000</base>
+				<perles devise="XPF">500</perles>
+				<nacres devise="XPF">25</nacres>
+		</salaire>
+		<salaire specialite="&greffeur;" niveau="&expert;">
+				<base devise="XPF">4000000</base>
+				<perles devise="XPF">500</perles>
+				<nacres devise="XPF">25</nacres>
+		</salaire>
+		
+</producteur>

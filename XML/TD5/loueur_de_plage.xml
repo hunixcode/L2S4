@@ -1,0 +1,310 @@
+<?xml version="1.0" standalone="no" ?>
+<!DOCTYPE loueur [
+<!ELEMENT loueur (equipement|client)*>
+<!ELEMENT equipement (type, modele, couleur, prix+)>
+<!ATTLIST equipement etiquette ID #REQUIRED>
+<!ATTLIST equipement loue CDATA #REQUIRED>
+<!ELEMENT type (#PCDATA)>
+<!ELEMENT modele (#PCDATA)>
+<!ELEMENT couleur (#PCDATA)>
+<!ELEMENT prix (#PCDATA)>
+<!ATTLIST prix devise (Euros|XPF) "XPF">
+<!ELEMENT client (nom, preferred*, a_loue*, reduction?)>
+<!ATTLIST client code ID #REQUIRED>
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT preferred EMPTY>
+<!ATTLIST preferred code IDREF #REQUIRED>
+<!ELEMENT a_loue EMPTY>
+<!ATTLIST a_loue code IDREF #REQUIRED>
+<!ELEMENT reduction (#PCDATA)>
+<!ATTLIST reduction unite (pct|Euros|XPF) "pct">
+]>
+<?xml-stylesheet type="text/xsl" href="loueur_de_plage_a_completer.xsl"?>
+
+<loueur>
+
+	<equipement etiquette="E10001" loue="o">
+		<type>Parasol</type>
+		<modele>Indonesien</modele>
+		<couleur>vert</couleur>
+		<prix devise="XPF">1500</prix>
+		<prix devise="Euros">12</prix>
+   </equipement>
+   
+   <equipement etiquette="E10002" loue="o">
+		<type>Parasol</type>
+		<modele>Norvegien</modele>
+		<couleur>blanc</couleur>
+		<prix devise="XPF">1500</prix>
+		<prix devise="Euros">12</prix>
+   </equipement>
+   
+   <equipement etiquette="E10003" loue="o">
+		<type>Parapluie</type>
+		<modele>Saharien</modele>
+		<couleur>rouge</couleur>
+		<prix devise="XPF">2000</prix>
+		<prix devise="Euros">12</prix>
+   </equipement>
+   
+   <equipement etiquette="E10013" loue="o">
+		<type>Parapluie</type>
+		<modele>Saharien</modele>
+		<couleur>rouge</couleur>
+		<prix devise="XPF">2000</prix>
+		<prix devise="Euros">12</prix>
+   </equipement>
+   <equipement etiquette="E10023" loue="o">
+		<type>Parapluie</type>
+		<modele>Saharien</modele>
+		<couleur>rouge</couleur>
+		<prix devise="XPF">2000</prix>
+		<prix devise="Euros">12</prix>
+   </equipement>
+   <equipement etiquette="E10033" loue="o">
+		<type>Parapluie</type>
+		<modele>Saharien</modele>
+		<couleur>rouge</couleur>
+		<prix devise="XPF">2000</prix>
+		<prix devise="Euros">12</prix>
+   </equipement>
+   <equipement etiquette="E10004" loue="o">
+		<type>Parapluie</type>
+		<modele>Congolais</modele>
+		<couleur>rouge</couleur>
+		<prix devise="XPF">1500</prix>
+		<prix devise="Euros">12</prix>
+   </equipement>
+   
+   <equipement etiquette="E10014" loue="o">
+		<type>Parapluie</type>
+		<modele>Congolais</modele>
+		<couleur>rouge</couleur>
+		<prix devise="XPF">1500</prix>
+		<prix devise="Euros">12</prix>
+   </equipement>
+   
+   <equipement etiquette="E10005" loue="o">
+		<type>Parapluie</type>
+		<modele>Americain</modele>
+		<couleur>rouge</couleur>
+		<prix devise="XPF">1500</prix>
+		<prix devise="Euros">12</prix>
+   </equipement>
+   
+   <equipement etiquette="E10015" loue="o">
+		<type>Parapluie</type>
+		<modele>Americain</modele>
+		<couleur>rouge</couleur>
+		<prix devise="XPF">1500</prix>
+		<prix devise="Euros">12</prix>
+   </equipement>
+   
+    <equipement etiquette="E10006" loue="o">
+		<type>Serviette</type>
+		<modele>Grand</modele>
+		<couleur>rouge</couleur>
+		<prix devise="XPF">2000</prix>
+		<prix devise="Euros">18</prix>
+	</equipement>
+   
+	<equipement etiquette="E10007" loue="o">
+		<type>Serviette</type>
+		<modele>Interm&#233;diaire</modele>
+		<couleur>rouge</couleur>
+		<prix devise="XPF">1500</prix>
+		<prix devise="Euros">15</prix>
+    </equipement>
+   
+    <equipement etiquette="E10008" loue="o">
+		<type>Serviette</type>
+		<modele>Moyenne</modele>
+		<couleur>orange</couleur>
+		<prix devise="XPF">999</prix>
+		<prix devise="Euros">10</prix>
+    </equipement>
+	<equipement etiquette="E10018" loue="o">
+		<type>Serviette</type>
+		<modele>Moyenne</modele>
+		<couleur>orange</couleur>
+		<prix devise="XPF">999</prix>
+		<prix devise="Euros">10</prix>
+    </equipement>
+	<equipement etiquette="E10028" loue="o">
+		<type>Serviette</type>
+		<modele>Moyenne</modele>
+		<couleur>orange</couleur>
+		<prix devise="XPF">999</prix>
+		<prix devise="Euros">10</prix>
+    </equipement>
+	<equipement etiquette="E10038" loue="o">
+		<type>Serviette</type>
+		<modele>Moyenne</modele>
+		<couleur>orange</couleur>
+		<prix devise="XPF">999</prix>
+		<prix devise="Euros">10</prix>
+    </equipement>
+    <equipement etiquette="E10009" loue="o">
+		<type>Serviette</type>
+		<modele>petite</modele>
+		<couleur>rouge</couleur>
+		<prix devise="XPF">400</prix>
+		<prix devise="Euros">6</prix>
+   </equipement>
+   
+    <equipement etiquette="E10010" loue="n">
+		<type>Kayak</type>
+		<modele>Tahitien</modele>
+		<couleur>Rouge</couleur>
+		<prix devise="XPF">3000</prix>
+		<prix devise="Euros">20</prix>
+    </equipement>
+   
+   <equipement etiquette="E10011" loue="n">
+		<type>Kayak</type>
+		<modele>Inuit</modele>
+		<couleur>Bleu</couleur>
+		<prix devise="XPF">3000</prix>
+		<prix devise="Euros">20</prix>
+   </equipement>
+   
+    <equipement etiquette="E10012" loue="n">
+		<type>Kayak</type>
+		<modele>Touareg</modele>
+		<couleur>Vert</couleur>
+		<prix devise="XPF">5000</prix>
+		<prix devise="Euros">20</prix>
+    </equipement>
+
+    <equipement etiquette="E10043" loue="n">
+		<type>Palmes</type>
+		<modele>Vieux Plongeur - grand</modele>
+		<couleur>Noires</couleur>
+		<prix devise="XPF">500</prix>
+		<prix devise="Euros">4</prix>
+    </equipement>
+   
+    <equipement etiquette="E10044" loue="n">
+		<type>Palmes</type>
+		<modele>Vieux Plongeur - moyen</modele>
+		<couleur>Noires</couleur>
+		<prix devise="XPF">500</prix>
+		<prix devise="Euros">4</prix>
+    </equipement>
+	<equipement etiquette="E10114" loue="n">
+		<type>Palmes</type>
+		<modele>Vieux Plongeur - moyen</modele>
+		<couleur>Noires</couleur>
+		<prix devise="XPF">500</prix>
+		<prix devise="Euros">4</prix>
+    </equipement>
+	<equipement etiquette="E10214" loue="n">
+		<type>Palmes</type>
+		<modele>Vieux Plongeur - moyen</modele>
+		<couleur>Noires</couleur>
+		<prix devise="XPF">500</prix>
+		<prix devise="Euros">4</prix>
+    </equipement>
+	<equipement etiquette="E10314" loue="n">
+		<type>Palmes</type>
+		<modele>Vieux Plongeur - moyen</modele>
+		<couleur>Noires</couleur>
+		<prix devise="XPF">500</prix>
+		<prix devise="Euros">4</prix>
+    </equipement>
+   
+    <equipement etiquette="E10045" loue="n">
+		<type>Palmes</type>
+		<modele>Vieux Plongeur - Petit</modele>
+		<couleur>Noires</couleur>
+		<prix devise="XPF">300</prix>
+		<prix devise="Euros">4</prix>
+    </equipement>
+   
+    <equipement etiquette="E10016" loue="n">
+		<type>Tuba</type>
+		<modele>Vieux Plongeur - normal</modele>
+		<couleur>Clear</couleur>
+		<prix devise="XPF">500</prix>
+		<prix devise="Euros">4</prix>
+    </equipement>
+	
+	<equipement etiquette="E10017" loue="n">
+		<type>Tuba</type>
+		<modele>De l'aile</modele>
+		<couleur>Clear</couleur>
+		<prix devise="XPF">500</prix>
+		<prix devise="Euros">4</prix>
+    </equipement>
+	
+    <client code="C01">
+		<nom>INTRYS thierry</nom>
+		<preferred code= "E10005"/>
+		<a_loue code="E10005"/>
+		<reduction unite="pct">10</reduction>
+    </client>
+
+    <client code="C02">
+		<nom>SHILTON Brad</nom>
+		<preferred code="E10004"/>
+		<preferred code="E10005"/>
+   </client>
+   
+    <client code="C03">
+		<nom>Meka Streisand</nom>
+		<preferred code="E10004"/>
+		<preferred code="E10005"/>
+    </client>
+
+    <client code="C11">
+		<nom>Wandy Tumetu</nom>
+    </client>
+	
+	<client code="C04">
+		<nom>INTRYS thierry</nom>
+		<preferred code= "E10006"/>
+		<a_loue code="E10007"/>
+		<reduction unite="pct">10</reduction>
+    </client>
+	
+	<client code="C05">
+		<nom>BOND James</nom>
+		<preferred code= "E10010"/>
+		<a_loue code="E10009"/>
+		<reduction unite="pct">10</reduction>
+    </client>
+	
+	<client code="C06">
+		<nom>Moana Badie</nom>
+		<preferred code= "E10005"/>
+    </client>
+	
+	<client code="C07">
+		<nom>Manon des Sources</nom>
+		<preferred code= "E10008"/>
+		<preferred code= "E10009"/>
+		<a_loue code="E10008"/>
+		<reduction unite="pct">20</reduction>
+    </client>
+	
+	<client code="C08">
+		<nom>Jean de Florette</nom>
+		<preferred code= "E10003"/>
+		<a_loue code="E10010"/>
+		<reduction unite="pct">10</reduction>
+    </client>
+	
+	<client code="C09">
+		<nom>Eric Conte</nom>
+		<preferred code= "E10006"/>
+		<a_loue code="E10006"/>
+		<reduction unite="pct">10</reduction>
+    </client>
+	
+	<client code="C10">
+		<nom>Le stroumph grognon</nom>
+		<preferred code= "E10011"/>
+		<a_loue code="E10011"/>
+		<reduction unite="pct">10</reduction>
+    </client>
+</loueur>
