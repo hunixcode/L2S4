@@ -27,7 +27,7 @@
 	<!ELEMENT ref_etudiant  EMPTY>
 	<!ATTLIST ref_etudiant ref IDREF #REQUIRED>
 	<!ELEMENT contrat (debut, fin, perles, nacres)>
-	<!ATTLIST contrat specialite (Pinceur|Greffeur) #IMPLIED
+	<!ATTLIST contrat specialite (Pinceur|Greffeur|Stagiaire) #IMPLIED
 						niveau (Stagiaire|Debutant|Pinceur|Greffeur|Specialiste|Expert) #REQUIRED>
 	<!ELEMENT debut       (#PCDATA)>
 	<!ELEMENT fin         (#PCDATA)>	
@@ -39,7 +39,7 @@
 	<!ATTLIST ref_client ref IDREF #REQUIRED>
 	<!ELEMENT date         (#PCDATA)>
 	<!ELEMENT salaire (base, perles, nacres)>
-	<!ATTLIST salaire specialite (Pinceur|Greffeur) #IMPLIED
+	<!ATTLIST salaire specialite (Pinceur|Greffeur|Stagiaire) #IMPLIED
 						niveau (Stagiaire|Debutant|Pinceur|Greffeur|Specialiste|Expert) #REQUIRED>
 	<!ELEMENT base       (#PCDATA)>
 	<!ATTLIST base devise (XPF|Euros|Dollars) #IMPLIED>	
