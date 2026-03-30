@@ -1,24 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TD2 - Programmation Web</title>
-    <link rel="stylesheet" href="styles/index.css">
-</head>
-<body>
-    
-    <div class="navbar">
-        <h1>TD2 - Programmation Web</h1>
+    <div class="top-container">
+        <?php include 'includes/index_header.php'; ?>
     </div>
 
-    <div class="exercises-container">
-        <a href="pages/ex1.php">EXERCICE 1</a>
-        <a href="pages/ex2.php">EXERCICE 2</a>
-        <a href="pages/ex3.php">EXERCICE 3</a>
-        <a href="pages/ex4.php">EXERCICE 4</a>
-        <a href="pages/ex5.php">EXERCICE 5</a>
+    <div class="gallery">
+    <?php
+        $dir = __DIR__ . '/photos';
+        $handle = opendir($dir);
+        $hasPhotos = false;
+        $imageExts = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'];
+        while ($f = readdir($handle)) {
+            $ext = strtolower(pathinfo($f, PATHINFO_EXTENSION));
+            if (is_file($dir . '/' . $f) && in_array($ext, $imageExts)) {
+                $hasPhotos = true;
+                $commentFile = $dir . '/' . pathinfo($f, PATHINFO_FILENAME) . '.html';
+                $comment = file_exists($commentFile) ? file_get_contents($commentFile) : '';
+                echo '<div class="photo-card" data-filename="' . htmlspecialchars($f) . '">';
+                echo '<img src="photos/' . htmlspecialchars($f) . '" alt="' . htmlspecialchars($f) . '">';
+                echo '<p>' . htmlspecialchars($f) . '</p>';
+                echo '<div class="comment-view">' . $comment . '</div>';
+                echo '<textarea class="comment-edit" style="display:none">' . htmlspecialchars($comment) . '</textarea>';
+                echo '<button class="btn-edit">Éditer</button>';
+                echo '<button class="btn-save" style="display:none">Sauvegarder</button>';
+                echo '</div>';
+            }
+        }
+        closedir($handle);
+        if (!$hasPhotos) {
+            echo "<p>Aucune photo trouvée dans le dossier photos/.</p>";
+        }
+    ?>
     </div>
 
-</body>
-</html>
+    <script src="index.js"></script>
+
+<?php include 'includes/index_footer.php'; ?>
