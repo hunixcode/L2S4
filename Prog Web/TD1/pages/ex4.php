@@ -5,8 +5,10 @@
         $dir = __DIR__ . '/photos';
         $handle = opendir($dir);
         $hasPhotos = false;
+        $imageExts = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'];
         while ($f = readdir($handle)) {
-            if (is_file($dir . '/' . $f)) {
+            $ext = strtolower(pathinfo($f, PATHINFO_EXTENSION));
+            if (is_file($dir . '/' . $f) && in_array($ext, $imageExts)) {
                 $hasPhotos = true;
                 $commentFile = $dir . '/' . pathinfo($f, PATHINFO_FILENAME) . '.html';
                 $comment = file_exists($commentFile) ? file_get_contents($commentFile) : '';
