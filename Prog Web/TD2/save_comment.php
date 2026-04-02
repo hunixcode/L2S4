@@ -1,5 +1,12 @@
 <?php
 header('Content-Type: application/json');
+require_once __DIR__ . '/includes/auth.php';
+
+if (!is_authenticated()) {
+    http_response_code(403);
+    echo json_encode(['ok' => false, 'error' => 'Non authentifié']);
+    exit;
+}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
