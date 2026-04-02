@@ -1,4 +1,12 @@
+<?php include 'includes/auth.php'; $logged = is_authenticated(); ?>
     <div class="top-container">
+        <?php
+            if($logged) {
+                echo '<p class="logStatus">Connecté</p>';
+            } else {
+                echo '<p class="logStatus">Non connecté</p>';
+            }
+        ?>
         <?php include 'includes/index_header.php'; ?>
     </div>
 
@@ -15,12 +23,18 @@
                 $commentFile = $dir . '/' . pathinfo($f, PATHINFO_FILENAME) . '.html';
                 $comment = file_exists($commentFile) ? file_get_contents($commentFile) : '';
                 echo '<div class="photo-card" data-filename="' . htmlspecialchars($f) . '">';
-                echo '<img src="photos/' . htmlspecialchars($f) . '" alt="' . htmlspecialchars($f) . '">';
-                echo '<p>' . htmlspecialchars($f) . '</p>';
-                echo '<div class="comment-view">' . $comment . '</div>';
-                echo '<textarea class="comment-edit" style="display:none">' . htmlspecialchars($comment) . '</textarea>';
-                echo '<button class="btn-edit">Éditer</button>';
-                echo '<button class="btn-save" style="display:none">Sauvegarder</button>';
+                    echo '<div class="photo-container">';
+                        echo '<img src="photos/' . htmlspecialchars($f) . '" alt="' . htmlspecialchars($f) . '">';
+                        echo '<p>' . htmlspecialchars($f) . '</p>';
+                    echo '</div>';
+                    echo '<div class="comment-section">';
+                        echo '<div class="comment-view">' . $comment . '</div>';
+                        if ($logged) {
+                            echo '<textarea class="comment-edit" style="display:none">' . htmlspecialchars($comment) . '</textarea>';
+                            echo '<button class="btn-edit">Éditer</button>';
+                            echo '<button class="btn-save" style="display:none">Sauvegarder</button>';
+                        }
+                    echo '</div>';    
                 echo '</div>';
             }
         }

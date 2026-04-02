@@ -19,39 +19,60 @@ body {
 header {
     display: flex;
     font-weight: 800;
-    border: solid 3px white;
+    border: solid 2px rgba(255, 255, 255, 0.3);
     min-width: 400px;
-    min-height: 58px;
-    background-color: #000000;
+    height: 48px;
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
     color: white;
     border-radius: 40px;
     text-align: center;
-    box-shadow: 0 0 40px black;
-    user-select: none;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+header:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 40px rgba(255, 255, 255, 0.1);
 }
 
 header a {
-    padding: 0 1rem;
+    flex: 1;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 0 1.5rem;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: color 0.3s ease, background-color 0.3s ease, transform 0.15s ease;
+}
+
+header a:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+header a:active {
+    transform: scale(0.96);
 }
 
 header .active {
     background-color: white;
     color: black;
     border-radius: 40px;
-    width: 100%;
-    height: 100%;
 }
 
 footer {
-    position: absolute;
+    margin-top: 3rem;
+    position: relative;
     width: 100%;
     bottom: 0;
     background-color: black;
-    border-top: solid 2px darkslategray;
+    border-top: solid 2px rgb(78, 78, 78);
     color: white;
     padding: 0.5rem;
     text-align: center;
@@ -59,58 +80,159 @@ footer {
 
 .gallery {
     display: flex;
-    justify-content: space-evenly;
-    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
     background-color: rgb(22, 22, 22);
-    border: #262626;
-    padding: 1rem;
+    padding: 2rem;
+    width: fit-content;
+    box-sizing: border-box;
 }
 
 .photo-card {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     text-align: center;
-    flex-wrap: wrap;
-    border: solid black 2.5px;
-    border-radius: 10px;
+    border: solid #2a2a2a 2px;
+    border-radius: 12px;
     background-color: #1e1e1e;
     color: white;
-    padding: 2rem;
-    min-width: 200;
-    min-height: 350px;
+    padding: 1.5rem;
+    width: 220px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
 }
 
 .photo-card img {
     max-width: 200px;
     max-height: 200px;
     display: block;
+    border-radius: 6px;
+    object-fit: cover;
 }
 
 .photo-card p {
-    font-size: 24px;
-    font-weight: 800;
-    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 8px;
+    word-break: break-all;
+    opacity: 0.8;
 }
 
 .comment-view {
-    display: flex;
-    border: grey solid 2px;
-    border-radius:5px;
-    background-color: rgb(49, 49, 49);
-    padding: 1rem;
-    font-size: 18px;
-    margin-top: 4px;
-    min-height: 20px;
+    width: 100%;
+    font-size: 12px;
+    font-family: monospace;
+    margin-top: 8px;
+    padding: 0.5rem;
+    background-color: #2a2a2a;
+    border-radius: 6px;
+    box-sizing: border-box;
+    min-height: 2rem;
 }
 
 .comment-edit {
     width: 100%;
+    height: 100px;
     font-size: 12px;
     font-family: monospace;
-    margin-top: 4px;
+    margin-top: 8px;
+    padding: 0.5rem;
+    background-color: #2a2a2a;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 6px;
     box-sizing: border-box;
     resize: vertical;
-    min-height: 60px;
+}
+
+.photo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.comment-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: auto;
+}
+
+.btn-edit, .btn-save {
+    margin-top: 8px;
+    padding: 0.4rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #3f3f3f;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-edit:hover, .btn-save:hover {
+    background-color: #555;
+}
+
+.logStatus {
+    position: fixed;
+    top: 1rem;
+    right: 3rem;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.login-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10vh;
+    height: 60vh;
+    color: white;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 300px;
+}
+
+.login-form input {
+    padding: 0.8rem;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background-color: #1e1e1e;
+    color: white;
+    font-size: 14px;
+}
+
+.login-form button {
+    padding: 0.8rem;
+    border: none;
+    border-radius: 8px;
+    background-color: white;
+    color: black;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.login-form button:hover {
+    background-color: #ddd;
+}
+
+.login-error {
+    color: #ff6b6b;
+    margin-bottom: 0.5rem;
 }

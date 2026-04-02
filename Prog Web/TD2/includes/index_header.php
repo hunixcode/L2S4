@@ -9,5 +9,5 @@
 <body>
     <header>
         <a class='active'>Album photo</a>
-        <a>Se Connecter</a>
+        <a href='login.php'>Se Connecter</a>
     </header>
