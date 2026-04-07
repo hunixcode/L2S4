@@ -1,12 +1,5 @@
-<?php include 'includes/auth.php'; $logged = is_authenticated(); ?>
+<?php $logged = TRUE; ?>
     <div class="top-container">
-        <?php
-            if($logged) {
-                echo '<p class="logStatus">Connecté</p>';
-            } else {
-                echo '<p class="logStatus">Non connecté</p>';
-            }
-        ?>
         <?php include 'includes/index_header.php'; ?>
     </div>
 
