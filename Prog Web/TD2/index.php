@@ -1,6 +1,15 @@
-<?php $logged = TRUE; ?>
+<?php
+    
+?>
     <div class="top-container">
-        <?php include 'includes/index_header.php'; ?>
+        <?php 
+            if($logged){
+                echo '<p class="logged">Connecté</p>';
+            }
+        ?>
+        <?php
+            include 'includes/index_header.php'; 
+        ?>
     </div>
 
     <div class="gallery">

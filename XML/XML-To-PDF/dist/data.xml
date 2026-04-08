@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Time-stamp: "tree.xml  14 Feb 2008 09:29:00" -->
+<?xml-stylesheet href="tree.xsl" type="text/xsl"?> 
+<table type="technical">
+ <item key="id001" lang="fr">
+   XML &amp; Co
+ </item>
+ <item>
+   <!-- Un commentaire inutile -->
+   Du texte
+ </item>
+ et encore du texte.
+</table>

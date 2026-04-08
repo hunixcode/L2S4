@@ -16,6 +16,13 @@ body {
     padding: 2rem;
 }
 
+.logged {
+    color: whitesmoke;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
 header {
     display: flex;
     font-weight: 800;
