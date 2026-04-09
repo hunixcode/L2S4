@@ -240,6 +240,13 @@ footer {
 }
 
 .login-error {
-    color: #ff6b6b;
+    color: #ffffff;
     margin-bottom: 0.5rem;
+}
+
+.logout {
+    background-color: whitesmoke;
+    color: black;
+    border-radius: 10px;
+    border: solid 1px whitesmoke;
 }

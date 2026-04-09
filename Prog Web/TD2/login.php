@@ -1,11 +1,15 @@
-<?php
-    session_start();
-    include 'includes/index_header.php';
-    if(isset($_SESSION['logged'])){
-        header('Location: ../index.php');
-        exit;
-    }
-?>
+    <div class="top-container">
+        <?php
+            session_start();
+            include 'includes/index_header.php';
+            if(isset($_SESSION['logged'])){
+                header('Location: index.php');
+                exit;
+            }
+            $error = $_SESSION['login_error'] ?? '';
+            unset($_SESSION['login_error']);
+        ?>    
+    </div>
 
     <style>
 
@@ -14,7 +18,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: 80vh
+            height: 70vh
         }
 
         .login p {
@@ -35,6 +39,34 @@
             justify-content: center;
         }
 
+        .login input {
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .login button {
+            margin-top: 1rem;
+            padding: 0.5rem 2rem;
+            background-color: white;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .login button:hover {
+            background-color: #ccc;
+        }
+
+        .error {
+            color: #ff6b6b;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
     </style>
 
     <section class='signSect'>
@@ -46,9 +78,8 @@
             </p>
             
             <form action="includes/auth.php" method='post'>
-                <!-- a completer -->
-                 <input type="password" name='pwd' placeholder="password">
-                <button id="signIn">Submit</button>
+                <input type="password" name='pwd' placeholder="Password" required>
+                <button id="signIn" type="submit">Se connecter</button>
             </form>
 
         </div>

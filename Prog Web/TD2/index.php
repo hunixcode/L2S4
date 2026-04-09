@@ -1,14 +1,24 @@
 <?php
-    
+    session_start();
+    $logged = isset($_SESSION['logged']) && $_SESSION['logged'] === true;
+    if(!$logged){
+        header('Location: login.php');
+        exit;
+    }
 ?>
     <div class="top-container">
-        <?php 
-            if($logged){
-                echo '<p class="logged">Connecté</p>';
-            }
-        ?>
+        <div class="logged">
+            <div>
+                <?php
+                    if($logged){
+                        echo '<p class="logged">Connecté en tant que: ' . htmlspecialchars($_SESSION['username']) . '</p>';
+                    }
+                ?>
+            </div>
+            <a href="includes/logout.php" class="logout">Déconnexion</a>
+        </div>
         <?php
-            include 'includes/index_header.php'; 
+            include 'includes/index_header.php';
         ?>
     </div>
 
