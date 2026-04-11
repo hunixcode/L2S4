@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Album photo</title>
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="../styles/index.css">
 </head>
 <body>
     <header>
-        <a class='active'>Album photo</a>
-        <a href='login.php'>Se Connecter</a>
+        <h1>Album photo</h1>
+        <a href="#" class="login">Sign In</a>
     </header>
+    <main>
