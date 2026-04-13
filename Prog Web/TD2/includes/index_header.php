@@ -9,6 +9,12 @@
 <body>
     <header>
         <h1>Album photo</h1>
-        <a href="login.php" class="login">Sign In</a>
+        <?php
+            if(isset($_SESSION['logged_in'])){
+                echo '<a href="includes/logout.php" class="logout">Logout</a>';
+            } else {
+                echo '<a href="login.php" class="login">Sign In</a>';
+            }
+        ?>
     </header>
     <main>
