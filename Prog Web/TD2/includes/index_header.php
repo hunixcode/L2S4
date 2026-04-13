@@ -9,6 +9,6 @@
 <body>
     <header>
         <h1>Album photo</h1>
-        <a href="#" class="login">Sign In</a>
+        <a href="login.php" class="login">Sign In</a>
     </header>
     <main>
