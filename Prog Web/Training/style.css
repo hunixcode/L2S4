@@ -28,10 +28,11 @@ header {
 header nav {
     display: flex;
     justify-content: space-evenly;
-    background-color: black;
+    background-color: rgba(0, 0, 0, 0.367);
+    
     border-radius:35px;
     padding: 0.8rem;
-    gap: 3rem;
+    gap: 5rem;
     border: solid 2px var(--main-color);
 }
 
