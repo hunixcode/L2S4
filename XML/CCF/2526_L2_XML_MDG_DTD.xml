@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+
+<!DOCTYPE marchande [
+<!ELEMENT marchande (baril|fournisseur|client|parfum|allergene)*>
+<!ELEMENT baril (donnees_fabricant, etat, nb_boules,nb_cornets, nb_pots, niveau)>
+<!ATTLIST baril 
+	code ID #REQUIRED
+	ouvert     (o|n) "n"
+	ref_parfum	IDREF #REQUIRED>
+<!ELEMENT donnees_fabricant (numero_baril, numero_parfum, description, photo, val_nut, ref_allergie*)>
+<!ATTLIST donnees_fabricant ref_fab CDATA #REQUIRED>
+<!ELEMENT photo EMPTY>
+<!ATTLIST photo source CDATA #REQUIRED>
+<!ELEMENT etat EMPTY>
+<!ATTLIST etat propre (o|n) "o">
+<!ATTLIST etat renvoye (o|n) "n">
+<!ELEMENT nb_boules (#PCDATA)>
+<!ELEMENT nb_cornets (#PCDATA)>
+<!ELEMENT nb_pots (#PCDATA)>
+<!ELEMENT niveau (#PCDATA)>
+<!ATTLIST niveau limite CDATA "0.2">
+<!ELEMENT numero_baril (#PCDATA)>
+<!ELEMENT numero_parfum (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT val_nut (#PCDATA)>
+<!ATTLIST val_nut unite (Cal|kCal|Joules|kJ) "kCal">
+<!ELEMENT ref_allergie EMPTY>
+<!ATTLIST ref_allergie code IDREF #REQUIRED>
+
+<!ELEMENT fournisseur (nom, adresse, telephone, nb_barils_fournis, nb_barils_a_pb, commentaires)>
+<!ATTLIST fournisseur numero ID #REQUIRED>
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT adresse (#PCDATA)>
+<!ELEMENT telephone (#PCDATA)>
+<!ELEMENT nb_barils_fournis (#PCDATA)>
+<!ELEMENT nb_barils_a_pb (#PCDATA)>
+<!ELEMENT commentaires (#PCDATA)>
+
+<!ELEMENT client (nom, date_inscription, prefere*, nb_glaces, nb_boules, ref_allergie*)>
+<!ATTLIST client numero ID #REQUIRED>
+<!ELEMENT date_inscription (#PCDATA)>
+<!ELEMENT prefere EMPTY>
+<!ATTLIST prefere code IDREF #REQUIRED>
+<!ELEMENT nb_glaces (#PCDATA)>
+
+<!ELEMENT parfum (nom, photo, ref_fournisseur*)>
+<!ATTLIST parfum code ID #REQUIRED>
+<!ELEMENT ref_fournisseur EMPTY>
+<!ATTLIST ref_fournisseur code IDREF #REQUIRED>
+
+<!ELEMENT allergene (#PCDATA)>
+<!ATTLIST allergene code ID #REQUIRED>
+]>
+
+<?xml-stylesheet type="text/xsl" href="2526_L2_XML_MDG_XSL_PETERANO_Dylan.xsl"?>
+
+<marchande>
+       <baril code="B1" ouvert="o" ref_parfum="P1">
+	        <donnees_fabricant ref_fab="F1">
+				<numero_baril>10101101</numero_baril>
+				<numero_parfum>123456789</numero_parfum>
+				<description>La meilleure</description>
+				<photo source="Images\Barils\Baril_(1).jpg"/>
+				<val_nut unite="kCal">130</val_nut>
+				<ref_allergie code="A4"/>
+				<ref_allergie code="A5"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>55</nb_boules>
+			<nb_cornets>26</nb_cornets>
+			<nb_pots>11</nb_pots>
+			<niveau limite="0.2">0.5</niveau>
+	    </baril>
+		
+		<baril code="B2" ouvert="o" ref_parfum="P2">
+	       <donnees_fabricant ref_fab="F1">
+				<numero_baril>10101101</numero_baril>
+				<numero_parfum>456159</numero_parfum>
+				<description>La crème de la crème</description>
+				<photo source="Images\Barils\Baril_(2).jpg"/>
+				<val_nut unite="kCal">175</val_nut>
+				<ref_allergie code="A3"/>
+				<ref_allergie code="A4"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>30</nb_boules>
+			<nb_cornets>10</nb_cornets>
+			<nb_pots>9</nb_pots>
+			<niveau limite="0.2">0.8</niveau>
+	    </baril>
+		
+		<baril code="B3" ouvert="o" ref_parfum="P3">
+			<donnees_fabricant ref_fab="F2">
+				<numero_baril>ADE_56123</numero_baril>
+				<numero_parfum>357852</numero_parfum>
+				<description>Avec morceaux</description>
+				<photo source="Images\Barils\Baril_(3).jpg"/>
+				<val_nut unite="kCal">236</val_nut>
+				<ref_allergie code="A4"/>
+				<ref_allergie code="A6"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>90</nb_boules>
+			<nb_cornets>40</nb_cornets>
+			<nb_pots>13</nb_pots>
+			<niveau limite="0.2">0.1</niveau>
+	    </baril>
+		
+		<baril code="B4" ouvert="o" ref_parfum="P5">
+			<donnees_fabricant ref_fab="F3">
+				<numero_baril>12365478</numero_baril>
+				<numero_parfum>45698712</numero_parfum>
+				<description>Roulée sous les aiselles</description>
+				<photo source="Images\Barils\Baril_(4).jpg"/>
+				<val_nut unite="kCal">220</val_nut>
+				<ref_allergie code="A9"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>105</nb_boules>
+			<nb_cornets>32</nb_cornets>
+			<nb_pots>17</nb_pots>
+			<niveau limite="0.2">0.15</niveau>
+	    </baril>
+		
+		<baril code="B5" ouvert="o" ref_parfum="P12">
+			<donnees_fabricant ref_fab="F4">
+				<numero_baril>11010101001</numero_baril>
+				<numero_parfum>45668465</numero_parfum>
+				<description>Péchée à la main</description>
+				<photo source="Images\Barils\Baril_(5).jpg"/>
+				<val_nut unite="kCal">87</val_nut>
+				<ref_allergie code="A8"/>
+				<ref_allergie code="A10"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>75</nb_boules>
+			<nb_cornets>20</nb_cornets>
+			<nb_pots>18</nb_pots>
+			<niveau limite="0.2">0.3</niveau>
+	    </baril>
+		
+		<baril code="B6" ouvert="n" ref_parfum="P7">
+			<donnees_fabricant ref_fab="F4">
+				<numero_baril>56 dfg 457</numero_baril>
+				<numero_parfum>2546548468</numero_parfum>
+				<description>La glace du Migou !</description>
+				<photo source="Images\Barils\Baril_(6).jpg"/>
+				<val_nut unite="kCal">92</val_nut>
+				<ref_allergie code="A1"/>
+				<ref_allergie code="A8"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>0</nb_boules>
+			<nb_cornets>0</nb_cornets>
+			<nb_pots>0</nb_pots>
+			<niveau limite="0.2">0.0</niveau>
+	    </baril>
+		
+		<baril code="B7" ouvert="o" ref_parfum="P4">
+			<donnees_fabricant ref_fab="F6">
+				<numero_baril>10101101</numero_baril>
+				<numero_parfum>123456789</numero_parfum>
+				<description>La meilleure</description>
+				<photo source="Images\Barils\Baril_(7).jpg"/>
+				<val_nut unite="kCal">130</val_nut>
+				<ref_allergie code="A4"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>45</nb_boules>
+			<nb_cornets>17</nb_cornets>
+			<nb_pots>14</nb_pots>
+			<niveau limite="0.2">0.65</niveau>
+	    </baril>
+		
+		<baril code="B8" ouvert="o" ref_parfum="P6">
+			<donnees_fabricant ref_fab="F1">
+				<numero_baril>10100011101</numero_baril>
+				<numero_parfum>45EDF6159</numero_parfum>
+				<description>Laque Rème</description>
+				<photo source="Images\Barils\Baril_(8).jpg"/>
+				<val_nut unite="kCal">136</val_nut>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>27</nb_boules>
+			<nb_cornets>12</nb_cornets>
+			<nb_pots>11</nb_pots>
+			<niveau limite="0.2">0.72</niveau>
+	    </baril>
+		
+		<baril code="B9" ouvert="n" ref_parfum="P8">
+			<donnees_fabricant ref_fab="F3">
+				<numero_baril>APY5823</numero_baril>
+				<numero_parfum>9437518</numero_parfum>
+				<description>La glace des Sultans</description>
+				<photo source="Images\Barils\Baril_(9).jpg"/>
+				<val_nut unite="kCal">185</val_nut>
+				<ref_allergie code="A6"/>
+				<ref_allergie code="A8"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>17</nb_boules>
+			<nb_cornets>7</nb_cornets>
+			<nb_pots>4</nb_pots>
+			<niveau limite="0.2">0.0</niveau>
+	    </baril>
+		
+		<baril code="B10" ouvert="o" ref_parfum="P5">
+			<donnees_fabricant ref_fab="F5">
+				<numero_baril>12365474</numero_baril>
+				<numero_parfum>45E6987712</numero_parfum>
+				<description>Roulée sous les aiselles</description>
+				<photo source="Images\Barils\Baril_(4).jpg"/>
+				<val_nut unite="kCal">220</val_nut>
+				<ref_allergie code="A9"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>178</nb_boules>
+			<nb_cornets>112</nb_cornets>
+			<nb_pots>48</nb_pots>
+			<niveau limite="0.2">0.0</niveau>
+	    </baril>
+		
+		<baril code="B11" ouvert="o" ref_parfum="P12">
+			<donnees_fabricant ref_fab="F4">
+				<numero_baril>11010101011</numero_baril>
+				<numero_parfum>45K6684D65</numero_parfum>
+				<description>Péchée à la main</description>
+				<photo source="Images\Barils\Baril_(5).jpg"/>
+				<val_nut unite="kCal">87</val_nut>
+				<ref_allergie code="A8"/>
+				<ref_allergie code="A9"/>
+			</donnees_fabricant>
+			<etat propre="n" renvoye="o"/>
+            <nb_boules>0</nb_boules>
+			<nb_cornets>0</nb_cornets>
+			<nb_pots>0</nb_pots>
+			<niveau limite="0.2">1</niveau>
+	    </baril>
+		
+		<baril code="B12" ouvert="n" ref_parfum="P7">
+			<donnees_fabricant ref_fab="F4">
+				<numero_baril>56 dfg 440</numero_baril>
+				<numero_parfum>254H654L8468</numero_parfum>
+				<description>La glace du Migou !</description>
+				<photo source="Images\Barils\Baril_(6).jpg"/>
+				<val_nut unite="kCal">92</val_nut>
+				<ref_allergie code="A1"/>
+				<ref_allergie code="A8"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>100</nb_boules>
+			<nb_cornets>48</nb_cornets>
+			<nb_pots>36</nb_pots>
+			<niveau limite="0.2">0.0</niveau>
+	    </baril>
+		
+		<baril code="B13" ouvert="o" ref_parfum="P4">
+			<donnees_fabricant ref_fab="F2">
+				<numero_baril>10101100</numero_baril>
+				<numero_parfum>123456789</numero_parfum>
+				<description>La meilleure</description>
+				<photo source="Images\Barils\Baril_(7).jpg"/>
+				<val_nut unite="kCal">130</val_nut>
+				<ref_allergie code="A4"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>112</nb_boules>
+			<nb_cornets>36</nb_cornets>
+			<nb_pots>24</nb_pots>
+			<niveau limite="0.2">0.0</niveau>
+	    </baril>
+		
+		<baril code="B14" ouvert="o" ref_parfum="P6">
+			<donnees_fabricant ref_fab="F1">
+				<numero_baril>10100011010</numero_baril>
+				<numero_parfum>45EDF61HIJ59</numero_parfum>
+				<description>Laque Rème</description>
+				<photo source="Images\Barils\Baril_(8).jpg"/>
+				<val_nut unite="kCal">136</val_nut>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>97</nb_boules>
+			<nb_cornets>44</nb_cornets>
+			<nb_pots>23</nb_pots>
+			<niveau limite="0.2">0.0</niveau>
+	    </baril>
+		
+		<baril code="B15" ouvert="o" ref_parfum="P8">
+			<donnees_fabricant ref_fab="F3">
+				<numero_baril>APY5820</numero_baril>
+				<numero_parfum>94KLJBH37518</numero_parfum>
+				<description>La glace des Sultans</description>
+				<photo source="Images\Barils\Baril_(9).jpg"/>
+				<val_nut unite="kCal">185</val_nut>
+				<ref_allergie code="A6"/>
+				<ref_allergie code="A8"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>120</nb_boules>
+			<nb_cornets>27</nb_cornets>
+			<nb_pots>12</nb_pots>
+			<niveau limite="0.2">0.0</niveau>
+	    </baril>
+		
+		<baril code="B16" ouvert="o" ref_parfum="P6">
+			<donnees_fabricant ref_fab="F1">
+				<numero_baril>10100001010</numero_baril>
+				<numero_parfum>45EDF6459</numero_parfum>
+				<description>Laque Rème</description>
+				<photo source="Images\Barils\Baril_(8).jpg"/>
+				<val_nut unite="kCal">136</val_nut>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>92</nb_boules>
+			<nb_cornets>42</nb_cornets>
+			<nb_pots>21</nb_pots>
+			<niveau limite="0.2">0.0</niveau>
+	    </baril>
+		
+		<baril code="B17" ouvert="o" ref_parfum="P4">
+			<donnees_fabricant ref_fab="F2">
+				<numero_baril>10100100</numero_baril>
+				<numero_parfum>1234565464789</numero_parfum>
+				<description>La meilleure</description>
+				<photo source="Images\Barils\Baril_(7).jpg"/>
+				<val_nut unite="kCal">130</val_nut>
+				<ref_allergie code="A4"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>106</nb_boules>
+			<nb_cornets>37</nb_cornets>
+			<nb_pots>25</nb_pots>
+			<niveau limite="0.2">0.0</niveau>
+	    </baril>
+		
+		<baril code="B18" ouvert="n" ref_parfum="P13">
+			<donnees_fabricant ref_fab="F5">
+				<numero_baril>1010100001010</numero_baril>
+				<numero_parfum>45EDF6159</numero_parfum>
+				<description>Laque Rème</description>
+				<photo source="Images\Barils\Baril_(8).jpg"/>
+				<val_nut unite="kCal">136</val_nut>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>92</nb_boules>
+			<nb_cornets>42</nb_cornets>
+			<nb_pots>21</nb_pots>
+			<niveau limite="0.2">1.0</niveau>
+	    </baril>
+		
+		<baril code="B19" ouvert="o" ref_parfum="P4">
+			<donnees_fabricant ref_fab="F2">
+				<numero_baril>1010000010</numero_baril>
+				<numero_parfum>12348746789</numero_parfum>
+				<description>La meilleure</description>
+				<photo source="Images\Barils\Baril_(7).jpg"/>
+				<val_nut unite="kCal">128</val_nut>
+				<ref_allergie code="A4"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>97</nb_boules>
+			<nb_cornets>52</nb_cornets>
+			<nb_pots>17</nb_pots>
+			<niveau limite="0.25">0.0</niveau>
+	    </baril>
+		
+		<baril code="B20" ouvert="o" ref_parfum="P12">
+			<donnees_fabricant ref_fab="F4">
+				<numero_baril>110101010100011</numero_baril>
+				<numero_parfum>45K6684LMKJD65</numero_parfum>
+				<description>Péchée à la main</description>
+				<photo source="Images\Barils\Baril_(5).jpg"/>
+				<val_nut unite="kCal">87</val_nut>
+				<ref_allergie code="A8"/>
+				<ref_allergie code="A9"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>136</nb_boules>
+			<nb_cornets>32</nb_cornets>
+			<nb_pots>65</nb_pots>
+			<niveau limite="0.25">0.7</niveau>
+	    </baril>
+		
+		<baril code="B21" ouvert="o" ref_parfum="P16">
+			<donnees_fabricant ref_fab="F4">
+				<numero_baril>110101111111000100011</numero_baril>
+				<numero_parfum>MDEFD46564CDEDDHMKJD65</numero_parfum>
+				<description>Festin de roi</description>
+				<photo source="Images\Barils\Baril_(5).jpg"/>
+				<val_nut unite="kCal">87</val_nut>
+				<ref_allergie code="A1"/>
+				<ref_allergie code="A2"/>
+				<ref_allergie code="A3"/>
+				<ref_allergie code="A4"/>
+				<ref_allergie code="A5"/>
+				<ref_allergie code="A6"/>
+				<ref_allergie code="A7"/>
+				<ref_allergie code="A8"/>
+				<ref_allergie code="A9"/>
+				<ref_allergie code="A9"/>
+				<ref_allergie code="A10"/>
+				<ref_allergie code="A11"/>
+				<ref_allergie code="A12"/>
+				<ref_allergie code="A13"/>
+				<ref_allergie code="A14"/>
+			</donnees_fabricant>
+			<etat propre="o" renvoye="n"/>
+            <nb_boules>0</nb_boules>
+			<nb_cornets>0</nb_cornets>
+			<nb_pots>0</nb_pots>
+			<niveau limite="0.05">1</niveau>
+	    </baril>
+		
+		<fournisseur numero="F1">
+	        <nom>Miko</nom>
+	        <adresse>PK Super-loin</adresse>
+	        <telephone>87750011</telephone>
+	        <nb_barils_fournis>524</nb_barils_fournis>
+			<nb_barils_a_pb>3</nb_barils_a_pb>
+			<commentaires>Pas trop mal</commentaires>
+	    </fournisseur>
+		
+		<fournisseur numero="F2">
+	        <nom>Carrefour</nom>
+	        <adresse>PK PasTropLoin</adresse>
+	        <telephone>40866439</telephone>
+	        <nb_barils_fournis>322</nb_barils_fournis>
+			<nb_barils_a_pb>8</nb_barils_a_pb>
+			<commentaires>Ok, mais sent la marée.</commentaires>
+	    </fournisseur>
+		
+		<fournisseur numero="F3">
+	        <nom>Iznogood</nom>
+	        <adresse>PK Racter</adresse>
+	        <telephone>87225898</telephone>
+	        <nb_barils_fournis>46</nb_barils_fournis>
+			<nb_barils_a_pb>0</nb_barils_a_pb>
+			<commentaires>Excellent</commentaires>
+	    </fournisseur>
+		
+		<fournisseur numero="F4">
+	        <nom>Tonton Macrout</nom>
+	        <adresse>PK Rambole</adresse>
+	        <telephone>40826456</telephone>
+	        <nb_barils_fournis>235</nb_barils_fournis>
+			<nb_barils_a_pb>2</nb_barils_a_pb>
+			<commentaires>Bof bof</commentaires>
+	    </fournisseur>
+
+		<fournisseur numero="F5">
+	        <nom>Mihom Mibus</nom>
+	        <adresse>La ligne 18</adresse>
+	        <telephone>40546542</telephone>
+	        <nb_barils_fournis>17</nb_barils_fournis>
+			<nb_barils_a_pb>0</nb_barils_a_pb>
+			<commentaires>Type taupe</commentaires>
+	    </fournisseur>
+		
+		<fournisseur numero="F6">
+	        <nom>Mamie Molette</nom>
+	        <adresse>Bout de sa vie</adresse>
+	        <telephone>40456842</telephone>
+	        <nb_barils_fournis>28</nb_barils_fournis>
+			<nb_barils_a_pb>0</nb_barils_a_pb>
+			<commentaires>Yummy</commentaires>
+	    </fournisseur>
+		
+        <client numero="C1">
+	        <nom>Maya l'Abeille</nom>
+			<date_inscription>08/12/1937</date_inscription>
+			<prefere code="P1"/>
+			<prefere code="P2"/>
+			<nb_glaces>24</nb_glaces>
+	        <nb_boules>41</nb_boules>
+	        <ref_allergie code="A1"/>
+			<ref_allergie code="A2"/>
+	    </client>
+		
+		<client numero="C2">
+	        <nom>Popeye le Marin</nom>
+			<date_inscription>14/09/1824</date_inscription>
+			<prefere code="P3"/>
+			<nb_glaces>136</nb_glaces>
+	        <nb_boules>82</nb_boules>
+			<ref_allergie code="A7"/>
+	    </client>
+		
+		<client numero="C3">
+	        <nom>Sailor Moon</nom>
+			<date_inscription>16/09/1978</date_inscription>
+			<prefere code="P3"/>
+			<nb_glaces>145</nb_glaces>
+	        <nb_boules>280</nb_boules>
+	        <ref_allergie code="A6"/>
+			<ref_allergie code="A14"/>
+	    </client>
+		
+		<client numero="C4">
+	        <nom>Capithune Flemme</nom>
+			<date_inscription>31/08/1976</date_inscription>
+			<prefere code="P1"/>
+			<nb_glaces>45</nb_glaces>
+	        <nb_boules>79</nb_boules>
+	    </client>
+		<client numero="C5">
+	        <nom>Staline</nom>
+			<date_inscription>19/02/1892</date_inscription>
+			<prefere code="P1"/>
+			<prefere code="P8"/>
+			<nb_glaces>24</nb_glaces>
+	        <nb_boules>826</nb_boules>
+	        <ref_allergie code="A11"/>
+			<ref_allergie code="A12"/>
+	    </client>
+		
+		<client numero="C6">
+	        <nom>Lenine</nom>
+			<date_inscription>11/12/1785</date_inscription>
+			<prefere code="P6"/>
+			<nb_glaces>136</nb_glaces>
+	        <nb_boules>444</nb_boules>
+			<ref_allergie code="A10"/>
+	    </client>
+		
+		<client numero="C7">
+	        <nom>Grishka</nom>
+			<date_inscription>16/09/1958</date_inscription>
+			<prefere code="P3"/>
+			<nb_glaces>42</nb_glaces>
+	        <nb_boules>124</nb_boules>
+	    </client>
+		
+		<client numero="C8">
+	        <nom>Igor</nom>
+			<date_inscription>16/09/1958</date_inscription>
+			<prefere code="P1"/>
+			<nb_glaces>56</nb_glaces>
+	        <nb_boules>124</nb_boules>
+			<ref_allergie code="A1"/>
+			<ref_allergie code="A2"/>
+			<ref_allergie code="A3"/>
+			<ref_allergie code="A4"/>
+			<ref_allergie code="A5"/>
+			<ref_allergie code="A6"/>
+			<ref_allergie code="A7"/>
+			<ref_allergie code="A8"/>
+			<ref_allergie code="A9"/>
+			<ref_allergie code="A10"/>
+			<ref_allergie code="A11"/>
+			<ref_allergie code="A12"/>
+			<ref_allergie code="A13"/>
+			<ref_allergie code="A14"/>
+	    </client>
+		
+		<client numero="C9">
+	        <nom>Ababacar Auctopus</nom>
+			<date_inscription>01/02/654</date_inscription>
+			<prefere code="P9"/>
+			<nb_glaces>158</nb_glaces>
+	        <nb_boules>230</nb_boules>
+	    </client>
+		
+		<client numero="C10">
+	        <nom>Adeligne Deflottaison</nom>
+			<date_inscription>07/05/1988</date_inscription>
+			<prefere code="P7"/>
+			<nb_glaces>47</nb_glaces>
+	        <nb_boules>72</nb_boules>
+	    </client>
+		
+		<parfum code="P1">
+			<nom>Fraise</nom>
+			<photo source="Images\Glaces\Glace (8).jpg"/>
+			<ref_fournisseur code="F2"/>
+		</parfum>
+		
+		<parfum code="P2">
+			<nom>Banane</nom>
+			<photo source="Images\Glaces\Glace (2).jpg"/>
+			<ref_fournisseur code="F1"/>
+			<ref_fournisseur code="F3"/>
+		</parfum>
+		
+		<parfum code="P3">
+			<nom>Poulpe</nom>
+			<photo source="Images\Glaces\Glace (18).jpg"/>
+			<ref_fournisseur code="F4"/>
+		</parfum>
+		<parfum code="P4">
+			<nom>Chocolat</nom>
+			<photo source="Images\Glaces\Glace (4).jpg"/>
+			<ref_fournisseur code="F2"/>
+		</parfum>
+		
+		<parfum code="P5">
+			<nom>Citrouille</nom>
+			<photo source="Images\Glaces\Glace (5).jpg"/>
+			<ref_fournisseur code="F3"/>
+			<ref_fournisseur code="F4"/>
+		</parfum>
+		
+		<parfum code="P6">
+			<nom>Pomme Etoile</nom>
+			<photo source="Images\Glaces\Glace (6).jpg"/>
+			<ref_fournisseur code="F1"/>
+		</parfum>
+		<parfum code="P7">
+			<nom>Escargot</nom>
+			<photo source="Images\Glaces\Glace (7).jpg"/>
+			<ref_fournisseur code="F3"/>
+		</parfum>
+		
+		<parfum code="P8">
+			<nom>Salade verte</nom>
+			<photo source="Images\Glaces\Glace (1).jpg"/>
+			<ref_fournisseur code="F1"/>
+			<ref_fournisseur code="F2"/>
+			<ref_fournisseur code="F3"/>
+			<ref_fournisseur code="F4"/>
+		</parfum>
+		
+		<parfum code="P9">
+			<nom>Pomme</nom>
+			<photo source="Images\Glaces\Glace (9).jpg"/>
+		</parfum>
+		<parfum code="P10">
+			<nom>Vanille</nom>
+			<photo source="Images\Glaces\Glace (10).jpg"/>
+			<ref_fournisseur code="F2"/>
+		</parfum>
+		
+		<parfum code="P11">
+			<nom>Double Mangue</nom>
+			<photo source="Images\Glaces\Glace (11).jpg"/>
+			<ref_fournisseur code="F1"/>
+			<ref_fournisseur code="F3"/>
+		</parfum>
+		
+		<parfum code="P12">
+			<nom>Melon</nom>
+			<photo source="Images\Glaces\Glace (12).jpg"/>
+			<ref_fournisseur code="F3"/>
+		</parfum>
+		
+		<parfum code="P13">
+			<nom>Coco Rico</nom>
+			<photo source="Images\Glaces\Glace (13).jpg"/>
+			<ref_fournisseur code="F5"/>
+		</parfum>
+		<parfum code="P14">
+			<nom>Findus</nom>
+			<photo source="Images\Glaces\Glace (14).jpg"/>
+			<ref_fournisseur code="F3"/>
+		</parfum>
+		
+		<parfum code="P15">
+			<nom>Kitkat</nom>
+			<photo source="Images\Glaces\Glace (15).jpg"/>
+		</parfum>
+		
+		<parfum code="P16">
+			<nom>Cafard</nom>
+			<photo source="Images\Glaces\Glace (16).jpg"/>
+			<ref_fournisseur code="F4"/>
+		</parfum>
+		
+		<allergene code = "A1">Arache Ides</allergene>
+		<allergene code = "A2">Pollen</allergene>
+		<allergene code = "A3">Banane</allergene>
+		<allergene code = "A4">ProteineDelaid</allergene>
+		<allergene code = "A5">Rosacées</allergene>
+		<allergene code = "A6">Fruits de mer</allergene>
+		<allergene code = "A7">Haricovers</allergene>
+		<allergene code = "A8">Fruitmouges</allergene>
+		<allergene code = "A9">Noix</allergene>
+		<allergene code = "A10">Noisettes</allergene>
+		<allergene code = "A11">Rori</allergene>
+		<allergene code = "A12">Noni</allergene>
+		<allergene code = "A13">Stardust</allergene>
+		<allergene code = "A14">Piment</allergene>
+		
+</marchande>
