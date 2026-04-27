@@ -1,145 +1,241 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+:root {
+    --bg: #161616;
+    --surface: #242424;
+    --surface-2: #2a2a2a;
+    --border: #3e3e3e;
+    --text: #ededed;
+    --text-muted: #9a9a9a;
+    --accent: #ffffff;
+    --accent-hover: #e6e6e6;
+    --radius: 12px;
+    --transition: 0.2s ease-in-out;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: 'Montserrat';
+    font-family: 'Montserrat', system-ui, sans-serif;
     margin: 0;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    background-color: rgb(22, 22, 22);
+    background-color: var(--bg);
+    color: var(--text);
 }
 
+/* Header */
+
 header {
-    background-color: #00000000;
-    color: rgb(52, 52, 52);
-    padding: 1rem;
-    text-align: center;
+    padding: 1.25rem 2rem;
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: fit-content;
+    justify-content: space-between;
     width: 100%;
     gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent);
 }
 
 header h1 {
-    display: flex;
+    margin: 0;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 250px;
-    height: 50px;
-    font-size: 20px;
-    letter-spacing: -2px;
-    background-color: rgb(255, 255, 255);
-    border: solid 2px white;
-    border-radius: 10px;
+    padding: 0.5rem 1.25rem;
+    height: 44px;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--bg);
+    background-color: var(--accent);
+    border-radius: var(--radius);
     text-transform: uppercase;
 }
 
-.login {
-    display: flex;
+.login,
+.logout {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: white solid 2px;
-    background-color: #000000;
-    border-radius: 10px;
-    padding: 1rem;
+    padding: 0.6rem 1.25rem;
+    border: 2px solid var(--accent);
+    background-color: transparent;
+    border-radius: var(--radius);
     text-decoration: none;
-    color: white;
-    font-weight: 800;
-    transition: all 0.2s ease-in-out;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all var(--transition);
 }
 
-.login:hover {
-    background-color: white;
-    color: black;
-    transform: translateY(-2.5px);
+.login:hover,
+.logout:hover {
+    background-color: var(--accent);
+    color: var(--bg);
+    transform: translateY(-2px);
 }
 
-.login:active {
-    transform: scale(0.95);
+.login:active,
+.logout:active {
+    transform: scale(0.96);
 }
 
-/* main page section */
+/* Main */
 
 main {
     flex: 1;
-    padding: 1rem;
-    background-color: rgb(22, 22, 22);
+    padding: 2rem;
+    background-color: var(--bg);
 }
 
 footer {
-    background-color: #000000;
-    color: white;
-    padding: 0.5rem;
+    background-color: #000;
+    color: var(--text-muted);
+    padding: 1rem;
     text-align: center;
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
 }
 
+/* Gallery */
+
 .gallery {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .photo-card {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
-    background-color: rgb(36, 36, 36);
-    border: solid 2px rgb(62, 62, 62);
-    border-radius: 10px;
-    transition: 0.2s all ease-in-out;
+    padding: 0.75rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
 .photo-card:hover {
-    transform: scale(1.02);
+    transform: translateY(-4px);
+    border-color: var(--text-muted);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
-.photo-card img{
-    border-radius: 5px;
-    max-width: 250px;
+.photo-card img {
+    border-radius: 8px;
+    width: 100%;
     height: auto;
+    display: block;
     cursor: pointer;
+    transition: transform var(--transition);
 }
 
-/* login section  */
+.photo-card:hover img {
+    transform: scale(1.03);
+}
+
+/* Login */
 
 .login-section {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 80vh;
+    min-height: 75vh;
+    padding: 1rem;
 }
 
 .login-section form {
     display: flex;
-    align-items: center;
-    justify-content: center;
     flex-direction: column;
-    border: solid 2px rgb(189, 189, 189);
-    background-color: rgb(42, 42, 42);
-    color: rgb(218, 218, 218);
-    border-radius: 10px;
-    padding: 2rem;
-    gap: 2rem;
-    box-shadow: 0 0 30px rgb(86, 86, 86);
+    width: 100%;
+    max-width: 380px;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    gap: 1.25rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
 .login-section h2 {
-    font-size: 32px;
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 0 0 0.5rem;
+    text-align: center;
+    letter-spacing: -1px;
 }
 
-.login-section button,
-.login-section input {
+.login-section input,
+.login-section button {
     width: 100%;
-    height: 40px;
+    height: 46px;
+    font-family: inherit;
+    font-size: 0.95rem;
 }
 
 .login-section input {
-    border-radius: 20px;
-    border: solid 2px rgb(255, 255, 255);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background-color: var(--surface-2);
+    color: var(--text);
+    padding: 0 1rem;
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.login-section input::placeholder {
+    color: var(--text-muted);
+}
+
+.login-section input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background-color: #1f1f1f;
+}
+
+.login-section button {
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--accent);
+    color: var(--bg);
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+.login-section button:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.login-section button:active {
+    transform: scale(0.97);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    header {
+        padding: 1rem;
+        flex-direction: column;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    .login-section form {
+        padding: 1.75rem;
+    }
 }
