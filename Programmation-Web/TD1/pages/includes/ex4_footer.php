@@ -1,6 +1,6 @@
     </main>
     <footer>
-        <p>&copy; Dylan PETERANO <?= date('Y') ?></p>
+        <p>&copy; hunixcode <?= date('Y') ?></p>
     </footer>
 </body>
 </html>

@@ -52,7 +52,7 @@
 <!ATTLIST allergene code ID #REQUIRED>
 ]>
 
-<?xml-stylesheet type="text/xsl" href="2526_L2_XML_MDG_XSL_PETERANO_Dylan.xsl"?>
+<?xml-stylesheet type="text/xsl" href="2526_L2_XML_MDG_XSL.xsl"?>
 
 <marchande>
        <baril code="B1" ouvert="o" ref_parfum="P1">

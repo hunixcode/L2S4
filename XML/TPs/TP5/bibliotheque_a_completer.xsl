@@ -109,7 +109,7 @@
 				</section>
 
 				<footer>
-					<p>- Dylan PETERANO 2026</p>
+					<p>- hunixcode 2026</p>
 				</footer>
 
 			</body>

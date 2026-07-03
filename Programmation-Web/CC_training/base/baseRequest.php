@@ -3,7 +3,7 @@
 try {
     $db = new PDO(
         "mysql:host=localhost;dbname=cc;charset=utf8mb4",
-        "hauani",
+        "hunixcode",
         ""
     );
 } catch (PDOException $e) {
